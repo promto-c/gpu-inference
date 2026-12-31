@@ -8,8 +8,8 @@ Native WebGPU compute primitives and specialized inference plans for browser
 applications. Written in TypeScript and WGSL, with no runtime npm dependencies
 or bundled model weights. The caller supplies and owns the GPUDevice.
 
-This is not a general-purpose graph engine. Model adapters preserve their
-specific checkpoint layouts, precision policies and execution scheduling.
+Model-specific adapters manage checkpoint layouts, precision and execution
+scheduling.
 
 ## Install and run
 
@@ -17,12 +17,6 @@ Install from npm:
 
 ```sh
 npm install @bb-studio/gpu-inference
-```
-
-For a local package review:
-
-```sh
-npm install ./bb-studio-gpu-inference-0.1.0.tgz
 ```
 
 The library uses ESM and WebGPU in a secure browser context (HTTPS or localhost).
@@ -55,11 +49,11 @@ operator category you need; the root does not re-export model adapters.
 - [Model recipes](docs/model-recipes.md)
 - [Agent guidance](AGENTS.md)
 
-Target modern ESM/ES2022 browsers with hardware WebGPU. No legacy browser
-polyfills, WebGL fallback, or CPU inference fallback are included. Portable
-WebGPU kernels remain useful on current hardware without optional subgroup
-matrices. WebGPU features, buffer limits and numerical policies must be checked
-for the target device. Models and their licenses are separate from this software package.
+Requires an ESM/ES2022 browser with hardware WebGPU. CPU and WebGL fallback
+are unsupported. Portable WebGPU kernels remain useful on current hardware
+without optional subgroup matrices. WebGPU features, buffer limits and
+numerical policies must be checked for the target device. Models and their
+licenses are separate from this software package.
 
 ## Development
 
