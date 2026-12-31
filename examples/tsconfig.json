@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "paths": {
+      "@bb-studio/gpu-inference": ["../src/index.ts"]
+    }
+  },
+  "include": ["projection.ts"]
+}

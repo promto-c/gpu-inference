@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>GPU inference projection example</title>
+  <button id="run">Run projection</button>
+  <pre id="result" role="status">Expected result: 64</pre>
+  <script type="module">
+    import { ComputeContext, Projection } from '../dist/index.js';
+    const run = document.querySelector('#run');
+    const result = document.querySelector('#result');
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      try {
+        const adapter = await navigator.gpu?.requestAdapter();
+        if (!adapter) throw new Error('WebGPU unavailable');
+        const device = await adapter.requestDevice();
+        const context = new ComputeContext(device);
+        try {
+          const projection = await Projection.create(
+            context,
+            { inputSize: 32, outputSize: 1 },
+            'fp32',
+            new Float32Array(32).fill(1).buffer,
+          );
+          try {
+            const input = context.upload(new Float32Array(32).fill(2).buffer);
+            const output = context.allocate(4, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC);
+            const commands = device.createCommandEncoder();
+            const pass = commands.beginComputePass();
+            projection.encode(pass, input, output);
+            pass.end();
+            device.queue.submit([commands.finish()]);
+            const value = new Float32Array(await context.read(output))[0];
+            if (value !== 64) throw new Error('Unexpected result: ' + value);
+            result.textContent = 'PASS: ' + value;
+          } finally {
+            projection.dispose();
+          }
+        } finally {
+          context.dispose();
+          device.destroy();
+        }
+      } catch (error) {
+        result.textContent = 'ERROR: ' + error.message;
+      } finally {
+        run.disabled = false;
+      }
+    });
+  </script>
+</html>

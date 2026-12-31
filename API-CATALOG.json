@@ -1,0 +1,819 @@
+{
+  "schema": "bb-gpu-inference-api-v1",
+  "package": "@bb-studio/gpu-inference",
+  "version": "0.1.0",
+  "conventions": {
+    "recommended": "Start here",
+    "advanced": "Read shape, ownership and precision contracts before use",
+    "type": "TypeScript contract, no runtime value"
+  },
+  "entryPoints": [
+    {
+      "entryPoint": "@bb-studio/gpu-inference",
+      "declaration": "dist/index.d.ts",
+      "exports": [
+        {
+          "name": "AffineWeights",
+          "kind": "type"
+        },
+        {
+          "name": "BoundOperation",
+          "kind": "type"
+        },
+        {
+          "name": "CausalAttentionShape",
+          "kind": "type"
+        },
+        {
+          "name": "CheckpointFile",
+          "kind": "type"
+        },
+        {
+          "name": "CheckpointReader",
+          "kind": "type"
+        },
+        {
+          "name": "ComputeContext",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Borrow a GPUDevice; allocate, upload, submit/read, cache pipelines and dispose owned storage.",
+          "ownership": "borrows caller GPUDevice; owns allocations; dispose without destroying device",
+          "example": "examples/projection.ts"
+        },
+        {
+          "name": "GroupNormActivation",
+          "kind": "type"
+        },
+        {
+          "name": "GroupNormShape",
+          "kind": "type"
+        },
+        {
+          "name": "HighresRefinement",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Execute the qualified high-resolution refinement branches."
+        },
+        {
+          "name": "HighresRefinementBuffers",
+          "kind": "type"
+        },
+        {
+          "name": "HighresRefinementWeights",
+          "kind": "type"
+        },
+        {
+          "name": "PrefillBackend",
+          "kind": "type"
+        },
+        {
+          "name": "PreparedOperation",
+          "kind": "type"
+        },
+        {
+          "name": "Projection",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Prepare and encode packed linear projections with explicit caller-owned inputs and outputs.",
+          "weightFormats": ["fp32", "fp16", "q8", "q4", "q8-row"],
+          "weightLayout": "output-major [N,K]",
+          "inputOutputDtype": "fp32",
+          "ownership": "caller owns GPUDevice and activation buffers; dispose projection",
+          "example": "examples/projection.ts"
+        },
+        {
+          "name": "ProjectionActivation",
+          "kind": "type"
+        },
+        {
+          "name": "ProjectionEpilogue",
+          "kind": "type"
+        },
+        {
+          "name": "ProjectionShape",
+          "kind": "type"
+        },
+        {
+          "name": "RefinementBlockWeights",
+          "kind": "type"
+        },
+        {
+          "name": "RefinementBranchWeights",
+          "kind": "type"
+        },
+        {
+          "name": "RefinementStage",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Execute a fixed-shape spatial refinement stage."
+        },
+        {
+          "name": "RefinementStageBuffers",
+          "kind": "type"
+        },
+        {
+          "name": "RefinementStageScratch",
+          "kind": "type"
+        },
+        {
+          "name": "RefinementStageShape",
+          "kind": "type"
+        },
+        {
+          "name": "RefinementStageWeights",
+          "kind": "type"
+        },
+        {
+          "name": "SpatialConvolutionShape",
+          "kind": "type"
+        },
+        {
+          "name": "SpatialProjection",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Encode channel projection over spatial features."
+        },
+        {
+          "name": "SpatialProjectionShape",
+          "kind": "type"
+        },
+        {
+          "name": "StorageBinding",
+          "kind": "type"
+        },
+        {
+          "name": "StorageView",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Represent aligned, non-owning ranges of GPU storage buffers."
+        },
+        {
+          "name": "TensorSource",
+          "kind": "type"
+        },
+        {
+          "name": "VisionAttentionShape",
+          "kind": "type"
+        },
+        {
+          "name": "VisionBlock",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Reusable fixed-shape vision transformer block."
+        },
+        {
+          "name": "VisionBlockShape",
+          "kind": "type"
+        },
+        {
+          "name": "VisionBlockWeights",
+          "kind": "type"
+        },
+        {
+          "name": "WeightFormat",
+          "kind": "type"
+        },
+        {
+          "name": "allocateVisionScratch",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Allocate scratch buffers for a vision block."
+        },
+        {
+          "name": "checkpointFileSize",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Return the byte size of a Blob or ArrayBuffer checkpoint file."
+        },
+        {
+          "name": "convRotShader",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Generate ConvRot rotation WGSL."
+        },
+        {
+          "name": "groupNormWorkspaceSizes",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Calculate scratch storage for group normalization."
+        },
+        {
+          "name": "openTensors",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Open a supported SafeTensors source without whole-file copying.",
+          "source": "Blob or TensorSource; fixed supported tensor dtypes and bounds",
+          "example": "docs/model-recipes.md"
+        },
+        {
+          "name": "prepareAdd",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare elementwise residual addition."
+        },
+        {
+          "name": "prepareCausalAttention",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare fixed-shape causal attention."
+        },
+        {
+          "name": "prepareConvRot",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare rotation with caller-owned activation and scratch buffers."
+        },
+        {
+          "name": "prepareGroupNorm",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare storage-bound group normalization."
+        },
+        {
+          "name": "prepareKvAppend",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare key/value cache append."
+        },
+        {
+          "name": "prepareLayerNorm",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare layer normalization."
+        },
+        {
+          "name": "preparePlanarResize",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare planar image-feature resizing."
+        },
+        {
+          "name": "prepareRmsNorm",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare RMS normalization."
+        },
+        {
+          "name": "prepareRope",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare rotary positional encoding."
+        },
+        {
+          "name": "prepareSpatialConvolution",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare a fixed-shape spatial convolution."
+        },
+        {
+          "name": "prepareSwiGlu",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare SwiGLU activation and gating."
+        },
+        {
+          "name": "prepareVisionAttention",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare vision attention."
+        },
+        {
+          "name": "prepareVisionFeatureMap",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare vision token to spatial feature-map conversion."
+        },
+        {
+          "name": "prepareVisionQkv",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare vision query/key/value layout conversion."
+        },
+        {
+          "name": "projectionLayout",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Calculate exact packed projection weight and scale byte counts."
+        },
+        {
+          "name": "spatialConvolutionLayout",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Describe packed spatial convolution weights and outputs."
+        },
+        {
+          "name": "verifiedBytes",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Verify checkpoint length and SHA-256 before use."
+        },
+        {
+          "name": "visionScratchSizes",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Calculate vision block scratch storage requirements."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/subgroup-matrix",
+      "declaration": "dist/subgroupMatrix.d.ts",
+      "exports": [
+        {
+          "name": "MatrixInfo",
+          "kind": "type"
+        },
+        {
+          "name": "MatrixRequirements",
+          "kind": "type"
+        },
+        {
+          "name": "SUBGROUP_MATRIX_FEATURE",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Browser feature name for experimental subgroup matrices."
+        },
+        {
+          "name": "preamble",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Generate subgroup matrix WGSL declarations and helpers."
+        },
+        {
+          "name": "product",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Generate a subgroup matrix multiply-accumulate expression."
+        },
+        {
+          "name": "repeat",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Generate repeated subgroup matrix code with fixed bounds."
+        },
+        {
+          "name": "supportsSubgroupMatrix",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Check exact matrix accumulator and subgroup features required by a kernel."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/compute-support",
+      "declaration": "dist/computeSupport.d.ts",
+      "exports": [
+        {
+          "name": "OwnedBuffers",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Track and dispose session-owned GPU allocations."
+        },
+        {
+          "name": "createAsyncPipelineCache",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Cache pending and compiled asynchronous compute pipelines."
+        },
+        {
+          "name": "createSyncPipelineCache",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Cache synchronous compute pipelines per device."
+        },
+        {
+          "name": "readMappedBufferCopy",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Copy a completed GPU readback into independent CPU bytes."
+        },
+        {
+          "name": "timestampMilliseconds",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Convert timestamp-query integer deltas to milliseconds."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/weight-support",
+      "declaration": "dist/weightSupport.d.ts",
+      "exports": [
+        {
+          "name": "packOihwHalf",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Repack half-precision convolution weights in supported storage layouts."
+        },
+        {
+          "name": "sha256Hex",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Compute SHA-256 of immutable checkpoint bytes."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/matrix-kernels",
+      "declaration": "dist/matrixKernels.d.ts",
+      "exports": [
+        {
+          "name": "MatrixKernelTier",
+          "kind": "type"
+        },
+        {
+          "name": "inputMajorFp16RegisterShader",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Generate the input-major packed FP16 register GEMM kernel."
+        },
+        {
+          "name": "selectMatrixKernel",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Select matrix, portable FP16 or portable FP32 tier from reported GPU capabilities.",
+          "ownership": "caller selects requested device features and limits",
+          "example": "docs/api.md"
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/models/flux2",
+      "declaration": "dist/model-flux2.d.ts",
+      "exports": [
+        {
+          "name": "KLEIN_MAX_REFERENCES",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Maximum number of input references in the supported FLUX.2 Klein plan."
+        },
+        {
+          "name": "KleinDimensions",
+          "kind": "type"
+        },
+        {
+          "name": "KleinOptions",
+          "kind": "type"
+        },
+        {
+          "name": "KleinVaeWeights",
+          "kind": "type"
+        },
+        {
+          "name": "createKleinDenoiser",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the FLUX.2 Klein denoising session."
+        },
+        {
+          "name": "createKleinTextEncoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the compatible FLUX.2 Klein text encoder."
+        },
+        {
+          "name": "createKleinVaeDecoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the FLUX.2 Klein VAE decoder."
+        },
+        {
+          "name": "createKleinVaeEncoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the FLUX.2 Klein VAE encoder."
+        },
+        {
+          "name": "kleinGeometry",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Resolve FLUX.2 Klein image, latent and token geometry."
+        },
+        {
+          "name": "readKleinVae",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Read validated FLUX.2 Klein VAE checkpoint layout."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/models/z-image",
+      "declaration": "dist/model-z-image.d.ts",
+      "exports": [
+        {
+          "name": "createZImageDenoiser",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the Z-Image denoising session."
+        },
+        {
+          "name": "createZImageTextEncoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the compatible Z-Image text encoder."
+        },
+        {
+          "name": "createZImageVaeDecoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Create the Z-Image VAE decoder."
+        },
+        {
+          "name": "zImageDenoiserBindingBytes",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Estimate the largest Z-Image denoiser buffer binding."
+        },
+        {
+          "name": "zImageGeometry",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Resolve Z-Image latent and token geometry."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/models/diffusion",
+      "declaration": "dist/model-diffusion.d.ts",
+      "exports": [
+        {
+          "name": "DenoisingProgress",
+          "kind": "type"
+        },
+        {
+          "name": "ImageSize",
+          "kind": "type"
+        },
+        {
+          "name": "QwenWeights",
+          "kind": "type"
+        },
+        {
+          "name": "defaultImageSize",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Use the default image dimensions for the shared diffusion models."
+        },
+        {
+          "name": "vaeBindingBytes",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Estimate diffusion VAE buffer binding requirements."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/models/language",
+      "declaration": "dist/model-language.d.ts",
+      "exports": [
+        {
+          "name": "DecoderLayerWeights",
+          "kind": "type"
+        },
+        {
+          "name": "DecoderShape",
+          "kind": "type"
+        },
+        {
+          "name": "DecoderStack",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Execute the supported autoregressive decoder stack."
+        },
+        {
+          "name": "DecoderStep",
+          "kind": "type"
+        },
+        {
+          "name": "GenerationInput",
+          "kind": "type"
+        },
+        {
+          "name": "GreedyGenerator",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Generate tokens using the supported language decoder."
+        },
+        {
+          "name": "LANGUAGE_FP16_FORMAT",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Manifest identifier for packed FP16 language weights."
+        },
+        {
+          "name": "LANGUAGE_MIXED_FORMAT",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Manifest identifier for mixed language weight storage."
+        },
+        {
+          "name": "LANGUAGE_Q8_FORMAT",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Manifest identifier for packed block-Q8 language weights."
+        },
+        {
+          "name": "LanguageFormat",
+          "kind": "type"
+        },
+        {
+          "name": "LanguageLayerPrecision",
+          "kind": "type"
+        },
+        {
+          "name": "LanguageManifest",
+          "kind": "type"
+        },
+        {
+          "name": "LanguageModel",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Load and run a compatible packed language checkpoint."
+        },
+        {
+          "name": "LanguageProjectionFormat",
+          "kind": "type"
+        },
+        {
+          "name": "PackedProjection",
+          "kind": "type"
+        },
+        {
+          "name": "ProjectionName",
+          "kind": "type"
+        },
+        {
+          "name": "VOCAB_SHARD_ROWS",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Rows per vocabulary shard in the supported layout."
+        },
+        {
+          "name": "VocabularyHead",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Evaluate vocabulary logits with packed classifier weights."
+        },
+        {
+          "name": "VocabularyShape",
+          "kind": "type"
+        },
+        {
+          "name": "languageFileLayout",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Calculate the expected language checkpoint file inventory."
+        },
+        {
+          "name": "languageLayerLayout",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Calculate the packed per-layer language weights."
+        },
+        {
+          "name": "readLanguageManifest",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Read and validate a language checkpoint manifest."
+        },
+        {
+          "name": "vocabularyShardSize",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Calculate packed vocabulary shard byte size."
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/models/vision",
+      "declaration": "dist/model-vision.d.ts",
+      "exports": [
+        {
+          "name": "ResidentVisionMaps",
+          "kind": "type"
+        },
+        {
+          "name": "ResidentVisionTokens",
+          "kind": "type"
+        },
+        {
+          "name": "VisionEncoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Prepare and run the supported vision encoder."
+        },
+        {
+          "name": "VisionEncoderOutput",
+          "kind": "type"
+        },
+        {
+          "name": "VisionEncoderShape",
+          "kind": "type"
+        },
+        {
+          "name": "VisionEncoderWeights",
+          "kind": "type"
+        },
+        {
+          "name": "VisionMergerWeights",
+          "kind": "type"
+        }
+      ]
+    },
+    {
+      "entryPoint": "@bb-studio/gpu-inference/models/alpha",
+      "declaration": "dist/model-alpha.d.ts",
+      "exports": [
+        {
+          "name": "AlphaActivationWorkspace",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Manage the qualified alpha network activation scratch workspace."
+        },
+        {
+          "name": "AlphaDecoder",
+          "kind": "runtime",
+          "level": "recommended",
+          "summary": "Execute the supported alpha decoder."
+        },
+        {
+          "name": "AlphaDecoderBuffers",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaDecoderWeights",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaMemoryEncoder",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Execute the alpha memory feature encoder."
+        },
+        {
+          "name": "AlphaMemoryLayerWeights",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaMemoryShape",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaMemoryWeights",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaPixelFusion",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Execute the alpha pixel-fusion stage."
+        },
+        {
+          "name": "AlphaPixelFusionBuffers",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaPixelFusionWeights",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaQueryBuffers",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaQueryDecoder",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Execute the alpha query-decoder stage."
+        },
+        {
+          "name": "AlphaQueryLayerWeights",
+          "kind": "type"
+        },
+        {
+          "name": "AlphaQueryWeights",
+          "kind": "type"
+        },
+        {
+          "name": "prepareDeformableQuery",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare the alpha deformable-query operation."
+        },
+        {
+          "name": "preparePixelFusionResize",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare the alpha pixel-fusion resize operation."
+        },
+        {
+          "name": "prepareSpatialTokenMix",
+          "kind": "runtime",
+          "level": "advanced",
+          "summary": "Prepare the alpha spatial-token mixing operation."
+        }
+      ]
+    }
+  ]
+}

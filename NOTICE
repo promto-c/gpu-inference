@@ -1,0 +1,22 @@
+GPU Inference — reference and model provenance
+Copyright 2026 Blackboard Studio contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package contains TypeScript and WGSL inference implementations. Model
+checkpoints are distributed separately.
+
+Model architectures and compatibility conventions are documented by the
+following upstream projects:
+- FLUX.2 (Black Forest Labs): https://github.com/black-forest-labs/flux2
+  Reference-image indices: https://github.com/black-forest-labs/flux2/blob/main/src/flux2/sampling.py
+- Z-Image (Tongyi-MAI): https://github.com/Tongyi-MAI/Z-Image
+- WeVisOne-VL (Tencent): https://github.com/Tencent/WeVisOne-VL
+
+Numerical behavior is also checked against published PyTorch operator
+semantics, and GPU capability experiments reference the WebGPU standard and
+browser implementation documentation. These are reference implementations
+and compatibility sources, not npm runtime dependencies.
+
+All model names and checkpoint terms remain those of their respective
+owners. Model weights have separate licenses; compatibility with a model
+does not grant permission to use or distribute its weights.

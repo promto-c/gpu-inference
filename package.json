@@ -1,0 +1,103 @@
+{
+  "name": "@bb-studio/gpu-inference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./subgroup-matrix": {
+      "types": "./dist/subgroupMatrix.d.ts",
+      "import": "./dist/subgroupMatrix.js"
+    },
+    "./compute-support": {
+      "types": "./dist/computeSupport.d.ts",
+      "import": "./dist/computeSupport.js"
+    },
+    "./weight-support": {
+      "types": "./dist/weightSupport.d.ts",
+      "import": "./dist/weightSupport.js"
+    },
+    "./matrix-kernels": {
+      "types": "./dist/matrixKernels.d.ts",
+      "import": "./dist/matrixKernels.js"
+    },
+    "./models/flux2": {
+      "types": "./dist/model-flux2.d.ts",
+      "import": "./dist/model-flux2.js"
+    },
+    "./models/z-image": {
+      "types": "./dist/model-z-image.d.ts",
+      "import": "./dist/model-z-image.js"
+    },
+    "./models/diffusion": {
+      "types": "./dist/model-diffusion.d.ts",
+      "import": "./dist/model-diffusion.js"
+    },
+    "./models/language": {
+      "types": "./dist/model-language.d.ts",
+      "import": "./dist/model-language.js"
+    },
+    "./models/vision": {
+      "types": "./dist/model-vision.d.ts",
+      "import": "./dist/model-vision.js"
+    },
+    "./models/alpha": {
+      "types": "./dist/model-alpha.d.ts",
+      "import": "./dist/model-alpha.js"
+    }
+  },
+  "files": [
+    "dist",
+    "AGENTS.md",
+    "API-CATALOG.json",
+    "API-CATALOG.md",
+    "docs/quick-start.md",
+    "docs/api.md",
+    "docs/model-recipes.md",
+    "examples/projection.ts",
+    "examples/projection.html",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsup --config tsup.config.ts && node scripts/generate-api-catalog.mjs --check",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit && node node_modules/@typescript/native/bin/tsc -p examples/tsconfig.json",
+    "test": "vitest run",
+    "test:package": "node scripts/check-package.mjs",
+    "api:catalog": "node scripts/generate-api-catalog.mjs",
+    "api:catalog:check": "node scripts/generate-api-catalog.mjs --check"
+  },
+  "devDependencies": {
+    "@webgpu/types": "0.1.74",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "typescript": "6.0.3",
+    "tsup": "9.0.0",
+    "prettier": "3.10.3",
+    "vitest": "5.1.2",
+    "@typescript/compat": "npm:typescript@5.8.3"
+  },
+  "description": "Native WebGPU compute primitives and specialized model inference runtimes.",
+  "keywords": [
+    "webgpu",
+    "wgsl",
+    "gpu",
+    "inference",
+    "machine-learning",
+    "safetensors"
+  ],
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promto-c/gpu-inference.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.31.0"
+}
