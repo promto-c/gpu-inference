@@ -1,7 +1,6 @@
 {
   "name": "@bb-studio/gpu-inference",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "exports": {
     ".": {
@@ -71,13 +70,13 @@
     "api:catalog:check": "node scripts/generate-api-catalog.mjs --check"
   },
   "devDependencies": {
-    "@webgpu/types": "0.1.74",
+    "@typescript/compat": "npm:typescript@5.8.3",
     "@typescript/native": "npm:typescript@7.1.2",
-    "typescript": "6.0.3",
-    "tsup": "9.0.0",
+    "@webgpu/types": "0.1.74",
     "prettier": "3.10.3",
-    "vitest": "5.1.2",
-    "@typescript/compat": "npm:typescript@5.8.3"
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
   "description": "Native WebGPU compute primitives and specialized model inference runtimes.",
   "keywords": [

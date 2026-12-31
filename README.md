@@ -13,7 +13,7 @@ specific checkpoint layouts, precision policies and execution scheduling.
 
 ## Install and run
 
-Install from npm after the public release:
+Install from npm:
 
 ```sh
 npm install @bb-studio/gpu-inference
